@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaotic Love Cayel 💕</title>
+
+<style>
+body{
+margin:0;
+font-family:'Comic Sans MS',cursive;
+text-align:center;
+background:linear-gradient(-45deg,#ff4d6d,#ff8fab,#ffc2d1,#ff758c);
+background-size:400% 400%;
+animation:bgMove 8s ease infinite;
+color:white;
+overflow-x:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.hidden{display:none;}
+
+h1{font-size:28px;}
+h2{font-size:20px;}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:25px;
+background:white;
+color:#ff4d6d;
+font-weight:bold;
+cursor:pointer;
+margin:10px;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1) rotate(-3deg);
+}
+
+input{
+padding:10px;
+border-radius:15px;
+border:none;
+width:70%;
+max-width:250px;
+}
+
+iframe{
+max-width:90%;
+border-radius:15px;
+margin-top:15px;
+}
+
+/* LOVE RAIN */
+.loveRain{
+position:fixed;
+top:-50px;
+font-size:24px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+/* GAME */
+#gameArea{
+position:relative;
+height:250px;
+margin:20px;
+border:3px dashed white;
+overflow:hidden;
+}
+
+.love{
+position:absolute;
+font-size:30px;
+cursor:pointer;
+animation:fall linear;
+}
+
+/* PHOTO */
+#photoSection img{
+width:80%;
+max-width:280px;
+border-radius:25px;
+box-shadow:0 0 30px white;
+animation:shake 1s infinite alternate;
+}
+
+@keyframes shake{
+from{transform:rotate(-2deg) scale(1);}
+to{transform:rotate(2deg) scale(1.05);}
+}
+
+/* CONFETTI */
+.confetti{
+position:fixed;
+width:8px;
+height:8px;
+top:-10px;
+animation:confettiFall linear infinite;
+}
+
+@keyframes confettiFall{
+to{transform:translateY(100vh) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔐 MASUK DULU CAYEL 💕</h1>
+
+<div id="login">
+<input type="password" id="password" placeholder="Passwordnya apa hayoo?">
+<br>
+<button onclick="checkPassword()">Masuk 💖</button>
+<p id="error"></p>
+</div>
+
+<div id="main" class="hidden">
+
+<h1>WELCOME TO CHAOTIC LOVE 😆💖</h1>
+
+<!-- YOUTUBE FIXED -->
+<iframe width="320" height="180"
+src="https://www.youtube-nocookie.com/embed/2Vv-BfVoq4g?loop=1&playlist=2Vv-BfVoq4g"
+allow="autoplay; encrypted-media"
+allowfullscreen>
+</iframe>
+
+<h2>💌 Pesan Random</h2>
+<p id="randomText"></p>
+
+<h2>🎮 Tangkap 15 Love!!!</h2>
+<div id="gameArea"></div>
+<p>Score: <span id="score">0</span></p>
+
+<div id="photoSection" class="hidden">
+<h2>INI CEWE TERCANTIK SEDUNIA 😭💖</h2>
+<img src="foto.jpg" alt="foto">
+<br>
+<button onclick="forever()">Stay With Me Forever? 💍</button>
+</div>
+
+</div>
+
+<script>
+
+// PASSWORD
+function checkPassword(){
+if(document.getElementById("password").value==="cayel"){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("main").classList.remove("hidden");
+chaosRain();
+randomMessage();
+startGame();
+}else{
+document.getElementById("error").innerText="SALAHHH 😆 coba lagi!";
+}
+}
+
+// LOVE RAIN
+function chaosRain(){
+setInterval(()=>{
+let love=document.createElement("div");
+love.className="loveRain";
+love.innerHTML="💖";
+love.style.left=Math.random()*100+"vw";
+love.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(love);
+setTimeout(()=>love.remove(),5000);
+},300);
+}
+
+// RANDOM MESSAGE
+let messages=[
+"aku sayang banget sama cacaaa ",
+"u're perfect",
+"jangann kemana mana yaaa",
+"caca punyaa ayel",
+"kamuu lucu banget tauuu"
+];
+
+function randomMessage(){
+setInterval(()=>{
+document.getElementById("randomText").innerText=
+messages[Math.floor(Math.random()*messages.length)];
+},2000);
+}
+
+// GAME
+let score=0;
+function startGame(){
+setInterval(createLove,600);
+}
+
+function createLove(){
+let love=document.createElement("div");
+love.className="love";
+love.innerHTML="💖";
+love.style.left=Math.random()*90+"%";
+love.style.animationDuration=(Math.random()*2+2)+"s";
+document.getElementById("gameArea").appendChild(love);
+
+love.onclick=function(){
+score++;
+document.getElementById("score").innerText=score;
+love.remove();
+if(score>=15){
+document.getElementById("photoSection").classList.remove("hidden");
+confettiBoom();
+}
+}
+setTimeout(()=>love.remove(),4000);
+}
+
+// CONFETTI
+function confettiBoom(){
+for(let i=0;i<60;i++){
+let conf=document.createElement("div");
+conf.className="confetti";
+conf.style.left=Math.random()*100+"vw";
+conf.style.background=["#fff","#ff4d6d","#ffc2d1","#ff8fab"][Math.floor(Math.random()*4)];
+conf.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(conf);
+}
+}
+
+// FOREVER BUTTON
+function forever(){
+alert("YA HARUS MAU LAH ");
+}
+
+</script>
+
+</body>
+</html>
